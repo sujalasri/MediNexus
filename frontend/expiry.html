@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediNexus | Expiry Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .expiry-page {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .expiry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .expiry-header h1 {
+            color: #183b56;
+            margin-bottom: 6px;
+        }
+
+        .expiry-header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .back-link {
+            color: #168d78;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .expiry-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .expiry-card {
+            padding: 22px;
+            border-radius: 14px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+        }
+
+        .expiry-card h3 {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .expiry-card h2 {
+            font-size: 29px;
+        }
+
+        .expired-card {
+            background: linear-gradient(135deg, #c94343, #ed7777);
+        }
+
+        .soon-card {
+            background: linear-gradient(135deg, #e58a35, #f5b65b);
+        }
+
+        .upcoming-card {
+            background: linear-gradient(135deg, #367bb8, #65a9df);
+        }
+
+        .safe-card {
+            background: linear-gradient(135deg, #168d78, #20b99a);
+        }
+
+        .expiry-panel {
+            background: white;
+            border: 1px solid #e8edf2;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .expiry-panel h2 {
+            color: #183b56;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .expiry-search {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 15px;
+            border: 1px solid #dce3eb;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .expiry-search:focus {
+            border-color: #168d78;
+            box-shadow: 0 0 0 3px rgba(22,141,120,0.1);
+        }
+
+        .expiry-table-wrap {
+            overflow-x: auto;
+        }
+
+        .expiry-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .expiry-table th,
+        .expiry-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 13px;
+        }
+
+        .expiry-table th {
+            background: #f4f8fa;
+            color: #536579;
+        }
+
+        .expiry-table tbody tr:hover {
+            background: #f8fbfc;
+        }
+
+        .expiry-status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .expired {
+            background: #ffe5e5;
+            color: #c43e3e;
+        }
+
+        .expiring-soon {
+            background: #fff0dd;
+            color: #b97819;
+        }
+
+        .upcoming {
+            background: #e4f1ff;
+            color: #2874b8;
+        }
+
+        .safe {
+            background: #e0f7ec;
+            color: #16875f;
+        }
+
+        .expiry-empty {
+            text-align: center;
+            padding: 25px;
+            color: #8492a6;
+            display: none;
+        }
+
+        @media(max-width: 900px) {
+            .expiry-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .expiry-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .expiry-panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="main-content expiry-page">
+
+        <div class="expiry-header">
+            <div>
+                <h1>Expiry Management</h1>
+                <p>Monitor medicine expiry dates and prevent expired stock.</p>
+            </div>
+
+            <a href="index.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <section class="expiry-cards">
+
+            <div class="expiry-card expired-card">
+                <h3>Expired Medicines</h3>
+                <h2 id="expiredCount">0</h2>
+            </div>
+
+            <div class="expiry-card soon-card">
+                <h3>Expiring Within 30 Days</h3>
+                <h2 id="expiringSoonCount">0</h2>
+            </div>
+
+            <div class="expiry-card upcoming-card">
+                <h3>Expiring Within 60 Days</h3>
+                <h2 id="upcomingCount">0</h2>
+            </div>
+
+            <div class="expiry-card safe-card">
+                <h3>Safe Medicines</h3>
+                <h2 id="safeCount">0</h2>
+            </div>
+
+        </section>
+
+        <section class="expiry-panel">
+
+            <h2>Medicine Expiry Overview</h2>
+
+            <input
+                type="text"
+                id="expirySearch"
+                class="expiry-search"
+                placeholder="🔍 Search medicine by name..."
+            >
+
+            <div class="expiry-table-wrap">
+
+                <table class="expiry-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Medicine Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Expiry Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expiryTableBody"></tbody>
+                </table>
+
+                <p id="expiryEmptyMessage" class="expiry-empty">
+                    No medicines found.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/expiry.js"></script>
+
+</body>
+</html>

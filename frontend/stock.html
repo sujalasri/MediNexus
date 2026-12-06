@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediNexus | Stock Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .stock-page {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .stock-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .stock-header h1 {
+            color: #183b56;
+            margin-bottom: 6px;
+        }
+
+        .stock-header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #168d78;
+            font-weight: 600;
+        }
+
+        .stock-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .stock-card {
+            padding: 23px;
+            border-radius: 14px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .stock-card h3 {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .stock-card h2 {
+            font-size: 30px;
+        }
+
+        .total-card {
+            background: linear-gradient(135deg, #168d78, #20b99a);
+        }
+
+        .low-card {
+            background: linear-gradient(135deg, #e69b32, #f5bd55);
+        }
+
+        .out-card {
+            background: linear-gradient(135deg, #d9534f, #ef7770);
+        }
+
+        .stock-panel {
+            background: white;
+            border: 1px solid #e8edf2;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .stock-panel h2 {
+            color: #183b56;
+            margin-bottom: 18px;
+            font-size: 20px;
+        }
+
+        .stock-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .stock-search {
+            flex: 1;
+            min-width: 220px;
+            max-width: 400px;
+            padding: 12px 15px;
+            border: 1px solid #dce3eb;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .stock-search:focus,
+        .stock-filter:focus {
+            border-color: #168d78;
+            box-shadow: 0 0 0 3px rgba(22,141,120,0.1);
+        }
+
+        .stock-filter {
+            min-width: 180px;
+            padding: 12px 15px;
+            border: 1px solid #dce3eb;
+            border-radius: 9px;
+            background: white;
+            color: #536579;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .stock-table-wrap {
+            overflow-x: auto;
+        }
+
+        .stock-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .stock-table th,
+        .stock-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 13px;
+        }
+
+        .stock-table th {
+            background: #f4f8fa;
+            color: #536579;
+            font-weight: 600;
+        }
+
+        .stock-table tbody tr:hover {
+            background: #f8fbfc;
+        }
+
+        .stock-status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .in-stock {
+            background: #e0f7ec;
+            color: #16875f;
+        }
+
+        .low-stock {
+            background: #fff0dd;
+            color: #b97819;
+        }
+
+        .out-stock {
+            background: #ffe5e5;
+            color: #c43e3e;
+        }
+
+        .update-btn {
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            margin: 3px;
+            transition: 0.2s;
+        }
+
+        .stock-in-btn {
+            background: #168d78;
+        }
+
+        .stock-in-btn:hover {
+            background: #106e5e;
+            transform: translateY(-1px);
+        }
+
+        .stock-out-btn {
+            background: #dc5555;
+        }
+
+        .stock-out-btn:hover {
+            background: #b93636;
+            transform: translateY(-1px);
+        }
+
+        .stock-empty {
+            text-align: center;
+            padding: 25px;
+            color: #8492a6;
+            display: none;
+        }
+
+        @media(max-width: 750px) {
+            .stock-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .stock-panel {
+                padding: 15px;
+            }
+
+            .stock-filters {
+                flex-direction: column;
+            }
+
+            .stock-search,
+            .stock-filter {
+                max-width: none;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="main-content stock-page">
+
+        <div class="stock-header">
+            <div>
+                <h1>Stock Management</h1>
+                <p>Monitor medicine inventory and manage stock levels.</p>
+            </div>
+
+            <a href="index.html" class="back-link">← Back to Dashboard</a>
+        </div>
+
+        <section class="stock-cards">
+
+            <div class="stock-card total-card">
+                <h3>Total Medicines</h3>
+                <h2 id="totalStockMedicines">0</h2>
+            </div>
+
+            <div class="stock-card low-card">
+                <h3>Low Stock Medicines</h3>
+                <h2 id="lowStockMedicines">0</h2>
+            </div>
+
+            <div class="stock-card out-card">
+                <h3>Out of Stock</h3>
+                <h2 id="outOfStockMedicines">0</h2>
+            </div>
+
+        </section>
+
+        <section class="stock-panel">
+
+            <h2>Inventory Overview</h2>
+
+            <div class="stock-filters">
+
+                <input
+                    type="text"
+                    id="stockSearch"
+                    class="stock-search"
+                    placeholder="🔍 Search medicine by name..."
+                >
+
+                <select id="stockFilter" class="stock-filter">
+                    <option value="all">All Medicines</option>
+                    <option value="available">Available</option>
+                    <option value="low">Low Stock</option>
+                    <option value="out">Out of Stock</option>
+                </select>
+
+            </div>
+
+            <div class="stock-table-wrap">
+
+                <table class="stock-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Medicine Name</th>
+                            <th>Category</th>
+                            <th>Quantity / Packs Left</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="stockTableBody"></tbody>
+                </table>
+
+                <p id="stockEmptyMessage" class="stock-empty">
+                    No medicines found.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/stock.js"></script>
+
+</body>
+</html>

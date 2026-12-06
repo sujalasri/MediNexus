@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediNexus | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background: #f2f7f7;
+        }
+
+        .auth-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(24,59,86,0.10);
+        }
+
+        .auth-brand {
+            background: linear-gradient(145deg, #123e52, #168d78);
+            color: white;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-logo {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 16px;
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .auth-brand h1 {
+            font-size: 32px;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+
+        .brand-tagline {
+            color: #d5f2e9;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .brand-content {
+            margin-top: auto;
+            margin-bottom: auto;
+            padding: 45px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-content h2 {
+            font-size: 35px;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .brand-content p {
+            color: #e0f3ed;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 360px;
+        }
+
+        .brand-footer {
+            color: #d5f2e9;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+        }
+
+        .auth-form-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px;
+        }
+
+        .auth-form-box {
+            width: 100%;
+            max-width: 370px;
+        }
+
+        .auth-label {
+            color: #168d78;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .auth-form-box h2 {
+            color: #183b56;
+            font-size: 27px;
+            margin: 13px 0 9px;
+        }
+
+        .auth-description {
+            color: #8492a6;
+            font-size: 13px;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .auth-field {
+            margin-bottom: 21px;
+        }
+
+        .auth-field label {
+            display: block;
+            color: #34495e;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .auth-field input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce5eb;
+            border-radius: 9px;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .auth-field input:focus {
+            border-color: #168d78;
+            box-shadow: 0 0 0 3px rgba(22,141,120,0.1);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #168d78;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, #168d78, #20a98e);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .auth-button:hover {
+            background: #106e5e;
+            transform: translateY(-1px);
+        }
+
+        .auth-message {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .auth-switch {
+            text-align: center;
+            color: #8492a6;
+            font-size: 13px;
+            margin-top: 28px;
+        }
+
+        .auth-switch a {
+            color: #168d78;
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 750px) {
+            .auth-page {
+                padding: 15px;
+            }
+
+            .auth-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-brand {
+                padding: 30px;
+            }
+
+            .brand-content {
+                padding: 30px 0;
+            }
+
+            .brand-content h2 {
+                font-size: 27px;
+            }
+
+            .auth-form-section {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-wrapper">
+
+        <section class="auth-brand">
+
+            <div class="brand-logo">✚</div>
+
+            <h1>MediNexus</h1>
+
+            <p class="brand-tagline">
+                SMART PHARMACY MANAGEMENT
+            </p>
+
+            <div class="brand-content">
+
+                <h2>
+                    Healthcare management,<br>
+                    made simpler.
+                </h2>
+
+                <p>
+                    Manage medicines, monitor stock, track expiry dates
+                    and handle pharmacy billing — all in one place.
+                </p>
+
+            </div>
+
+            <div class="brand-footer">
+                Your pharmacy. Your control.
+            </div>
+
+        </section>
+
+        <section class="auth-form-section">
+
+            <div class="auth-form-box">
+
+                <span class="auth-label">WELCOME BACK</span>
+
+                <h2>Sign in to MediNexus</h2>
+
+                <p class="auth-description">
+                    Enter your registered credentials to access your workspace.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="auth-field">
+
+                        <label for="email">Email address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="auth-field">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Sign In →
+                    </button>
+
+                </form>
+
+                <p id="loginMessage" class="auth-message"></p>
+
+                <div class="auth-switch">
+                    New staff member?
+                    <a href="register.html">Create an account</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+
+    <script>
+        document.getElementById("togglePassword").addEventListener("click", function () {
+
+            const passwordInput = document.getElementById("password");
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                this.textContent = "Hide";
+            } else {
+                passwordInput.type = "password";
+                this.textContent = "Show";
+            }
+
+        });
+    </script>
+
+</body>
+</html>

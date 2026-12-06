@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediNexus | Register</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .auth-field select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3e8;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 14px;
+            color: #344054;
+            outline: none;
+        }
+
+        .auth-field select:focus {
+            border-color: #159b83;
+        }
+    </style>
+</head>
+<body class="auth-page">
+
+    <div class="auth-wrapper">
+
+        <section class="auth-brand">
+            <div class="brand-logo">✚</div>
+            <h1>MediNexus</h1>
+            <p class="brand-tagline">Smart Pharmacy Management</p>
+
+            <div class="brand-content">
+                <h2>Everything your pharmacy needs.</h2>
+                <p>Organize your medicines, manage inventory and
+                   simplify daily pharmacy operations with MediNexus.</p>
+            </div>
+
+            <div class="brand-footer">
+                Your pharmacy. Your control.
+            </div>
+        </section>
+
+        <section class="auth-form-section">
+            <div class="auth-form-box">
+
+                <span class="auth-label">GET STARTED</span>
+                <h2>Create your account</h2>
+                <p class="auth-description">
+                    Register to start using MediNexus.
+                </p>
+
+                <form id="registerForm">
+
+                    <div class="auth-field">
+                        <label for="name">Full name</label>
+                        <input type="text" id="name"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="role">Register as</label>
+                        <select id="role" required>
+                            <option value="">Select your role</option>
+                            <option value="admin">Admin</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password"
+                               placeholder="Create a password"
+                               minlength="8" required>
+                    </div>
+
+                    <button type="submit" class="auth-button">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p id="registerMessage" class="auth-message"></p>
+
+                <div class="auth-switch">
+                    Already have an account?
+                    <a href="login.html">Sign in</a>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediNexus | Billing & Sales</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .billing-page {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .billing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .billing-header h1 {
+            color: #183b56;
+            margin-bottom: 6px;
+        }
+
+        .billing-header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .back-link {
+            color: #168d78;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .billing-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 22px;
+        }
+
+        .billing-panel {
+            background: white;
+            border: 1px solid #e8edf2;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .billing-panel h2 {
+            color: #183b56;
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .billing-field {
+            margin-bottom: 18px;
+        }
+
+        .billing-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #536579;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .billing-field input,
+        .billing-field select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce3eb;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .billing-field input:focus,
+        .billing-field select:focus {
+            border-color: #168d78;
+        }
+
+        .billing-hint {
+            display: block;
+            margin-top: 7px;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .add-item-btn,
+        .generate-bill-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            background: #168d78;
+        }
+
+        .add-item-btn:hover,
+        .generate-bill-btn:hover {
+            background: #11715f;
+        }
+
+        .bill-table-wrap {
+            overflow-x: auto;
+        }
+
+        .bill-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+
+        .bill-table th,
+        .bill-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 13px;
+        }
+
+        .bill-table th {
+            background: #f4f8fa;
+            color: #536579;
+        }
+
+        .bill-empty {
+            text-align: center;
+            padding: 20px;
+            color: #8492a6;
+        }
+
+        .bill-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 22px 0;
+            padding-top: 18px;
+            border-top: 1px solid #e8edf2;
+        }
+
+        .bill-total h3 {
+            color: #183b56;
+        }
+
+        .bill-total strong {
+            color: #168d78;
+            font-size: 23px;
+        }
+
+        @media(max-width: 850px) {
+            .billing-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Receipt Design */
+        .receipt-panel {
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .receipt-header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 2px dashed #cbd5e0;
+            margin-bottom: 20px;
+        }
+
+        .receipt-header h1 {
+            color: #168d78;
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .receipt-header p {
+            color: #718096;
+            margin-bottom: 18px;
+        }
+
+        .receipt-header h2 {
+            color: #183b56;
+            letter-spacing: 2px;
+        }
+
+        .receipt-details {
+            margin-bottom: 22px;
+            line-height: 1.9;
+            color: #536579;
+            font-size: 14px;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            color: #168d78;
+            font-weight: 600;
+            margin-top: 25px;
+            padding: 18px;
+            border-top: 2px dashed #cbd5e0;
+        }
+
+        .receipt-actions {
+            margin-top: 20px;
+        }
+
+        /* Print only the receipt */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #printReceipt,
+            #printReceipt * {
+                visibility: visible;
+            }
+
+            #printReceipt {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                box-sizing: border-box;
+            }
+
+            #receiptPanel {
+                display: block !important;
+                border: none;
+                box-shadow: none;
+            }
+
+            .receipt-actions {
+                display: none !important;
+            }
+
+            .receipt-header h1 {
+                color: #168d78 !important;
+            }
+
+            .receipt-header h2,
+            .receipt-details,
+            .bill-total,
+            .receipt-footer {
+                color: #183b56 !important;
+            }
+
+            .bill-table th {
+                background: #f4f8fa !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="main-content billing-page">
+
+        <div class="billing-header">
+            <div>
+                <h1>Billing & Sales</h1>
+                <p>Create customer bills and manage medicine sales.</p>
+            </div>
+
+            <a href="index.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <div class="billing-layout">
+
+            <!-- Medicine Selection -->
+            <section class="billing-panel">
+
+                <h2>Add Medicine to Bill</h2>
+
+                <div class="billing-field">
+                    <label for="customerName">Customer Name</label>
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter customer name"
+                    >
+                </div>
+
+                <div class="billing-field">
+                    <label for="medicineSelect">Select Medicine</label>
+                    <select id="medicineSelect">
+                        <option value="">Select a medicine</option>
+                    </select>
+                </div>
+
+                <!-- Sale Unit -->
+                <div class="billing-field">
+                    <label for="saleUnit">Sale Unit</label>
+                    <select id="saleUnit" disabled>
+                        <option value="">Select a medicine first</option>
+                    </select>
+                    <small class="billing-hint" id="saleUnitHint">
+                        Select a medicine to view its sale unit.
+                    </small>
+                </div>
+
+                <div class="billing-field">
+                    <label for="billQuantity">Quantity</label>
+                    <input
+                        type="number"
+                        id="billQuantity"
+                        min="1"
+                        step="1"
+                        placeholder="Enter quantity"
+                    >
+                </div>
+
+                <button class="add-item-btn" id="addItemBtn">
+                    + Add to Bill
+                </button>
+
+            </section>
+
+            <!-- Bill Summary -->
+            <section class="billing-panel">
+
+                <h2>Bill Summary</h2>
+
+                <div class="bill-table-wrap">
+                    <table class="bill-table">
+                        <thead>
+                            <tr>
+                                <th>Medicine</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="billTableBody">
+                            <tr>
+                                <td colspan="4" class="bill-empty">
+                                    No medicines added yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bill-total">
+                    <h3>Grand Total</h3>
+                    <strong id="grandTotal">₹0.00</strong>
+                </div>
+
+                <button class="generate-bill-btn" id="generateBillBtn">
+                    Generate Bill
+                </button>
+
+            </section>
+
+        </div>
+
+        <!-- Generated Receipt -->
+        <section
+            class="billing-panel receipt-panel"
+            id="receiptPanel"
+            style="display: none; margin-top: 25px;"
+        >
+
+            <div id="printReceipt">
+
+                <div class="receipt-header">
+                    <h1>MediNexus</h1>
+                    <p>Pharmacy Management System</p>
+                    <h2>SALES RECEIPT</h2>
+                </div>
+
+                <div class="receipt-details">
+                    <p><strong>Bill Number:</strong> <span id="receiptBillNumber"></span></p>
+                    <p><strong>Customer Name:</strong> <span id="receiptCustomer"></span></p>
+                    <p><strong>Date:</strong> <span id="receiptDate"></span></p>
+                </div>
+
+                <div class="bill-table-wrap">
+                    <table class="bill-table">
+                        <thead>
+                            <tr>
+                                <th>Medicine</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="receiptItems"></tbody>
+                    </table>
+                </div>
+
+                <div class="bill-total">
+                    <h3>Grand Total</h3>
+                    <strong id="receiptGrandTotal">₹0.00</strong>
+                </div>
+
+                <p class="receipt-footer">
+                    Thank you for choosing MediNexus!
+                </p>
+
+            </div>
+
+            <div class="receipt-actions">
+                <button
+                    type="button"
+                    class="add-item-btn"
+                    onclick="printReceipt()"
+                >
+                    Print Receipt / Save PDF
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/billing.js"></script>
+
+</body>
+</html>

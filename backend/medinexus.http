@@ -1,0 +1,31 @@
+
+### Test GET Medicines
+GET http://localhost:5000/api/medicines
+### Add Medicine
+POST http://localhost:5000/api/medicines
+Content-Type: application/json
+
+{
+    "name": "Paracetamol 500mg",
+    "category": "Tablets",
+    "price": 25,
+    "quantity": 50,
+    "expiry_date": "2027-06-15",
+    "supplier": "ABC Medicals"
+}
+### Update Medicine
+PUT http://localhost:5000/api/medicines/1
+Content-Type: application/json
+
+{
+    "name": "Paracetamol 500mg Updated",
+    "category": "Tablets",
+    "price": 30,
+    "quantity": 60,
+    "expiry_date": "2027-06-15",
+    "supplier": "ABC Medicals"
+}
+### Delete Medicine
+DELETE http://localhost:5000/api/medicines/1
+### Get all sales
+GET http://localhost:5000/api/sales

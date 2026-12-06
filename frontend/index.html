@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediNexus | Pharmacy Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>MediNexus</h2>
+                <small>Pharmacy Management</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="index.html" class="nav-link active" data-page="Dashboard">▦ Dashboard</a>
+            <a href="medicines.html" class="nav-link" data-page="Medicine Catalog">💊 Medicine Catalog</a>
+            <a href="stock.html" class="nav-link" data-page="Stock Management">📦 Stock Management</a>
+            <a href="expiry.html" class="nav-link" data-page="Expiry Management">◷ Expiry Management</a>
+            <a href="billing.html" class="nav-link" data-page="Billing & Sales">🧾 Billing & Sales</a>
+            <a href="reports.html" class="nav-link" data-page="Reports">📊 Reports</a>
+            <a href="users.html" class="nav-link" data-page="Staff Management" style="display: none;">👥 Staff Management</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-auth-links" id="sidebarAuthLinks">
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </div>
+
+            <button
+                class="logout-button"
+                id="logoutButton"
+                onclick="logoutUser()"
+                style="display: none;">
+                ↪ Logout
+            </button>
+
+            <p>MEDINEXUS SYSTEM</p>
+            <small>Version 1.0.0</small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Welcome back! Here's your pharmacy overview.</p>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-icon" id="profileInitial">U</div>
+
+                <div>
+                    <strong id="profileName">User</strong>
+                    <small id="profileRole">Staff</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <div>
+                <h2>Welcome to MediNexus 👋</h2>
+                <p>Your pharmacy operations, organized in one place.</p>
+            </div>
+
+            <div class="welcome-date" id="currentDate"></div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">💊</div>
+                <p>Total Medicines</p>
+                <h2 id="medicineCount">0</h2>
+                <small>Medicines in catalog</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⚠️</div>
+                <p>Low Stock Items</p>
+                <h2 id="lowStockCount">0</h2>
+                <small>Need restocking</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">◷</div>
+                <p>Expiring Medicines</p>
+                <h2 id="expiryCount">0</h2>
+                <small>Within 30 days</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">₹</div>
+                <p>Today's Sales</p>
+                <h2 id="todaySales">₹0</h2>
+                <small>Total sales today</small>
+            </div>
+
+        </section>
+
+
+        <!-- CONTENT GRID -->
+        <section class="content-grid">
+
+            <!-- QUICK ACTIONS -->
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <h3>Quick Actions</h3>
+                    <span>Manage your pharmacy</span>
+                </div>
+
+                <div class="quick-actions">
+
+                    <button onclick="navigateTo('Medicine Catalog')">
+                        <span>💊</span>
+                        <strong>Manage Medicines</strong>
+                        <small>Add, edit and search medicines</small>
+                    </button>
+
+                    <button onclick="navigateTo('Stock Management')">
+                        <span>📦</span>
+                        <strong>Manage Stock</strong>
+                        <small>Track available quantities</small>
+                    </button>
+
+                    <button onclick="navigateTo('Billing & Sales')">
+                        <span>🧾</span>
+                        <strong>Create Bill</strong>
+                        <small>Generate customer bills</small>
+                    </button>
+
+                    <button onclick="navigateTo('Reports')">
+                        <span>📊</span>
+                        <strong>View Reports</strong>
+                        <small>Analyze pharmacy performance</small>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- SYSTEM OVERVIEW -->
+            <div class="panel system-panel">
+
+                <div class="panel-heading">
+                    <h3>System Overview</h3>
+                    <span>Current status</span>
+                </div>
+
+                <div class="system-row">
+                    <span>Medicine Catalog</span>
+                    <strong class="status">Ready</strong>
+                </div>
+
+                <div class="system-row">
+                    <span>Stock Management</span>
+                    <strong class="status">Ready</strong>
+                </div>
+
+                <div class="system-row">
+                    <span>Expiry Management</span>
+                    <strong class="status">Ready</strong>
+                </div>
+
+                <div class="system-row">
+                    <span>Billing System</span>
+                    <strong class="status">Ready</strong>
+                </div>
+
+                <div class="system-row">
+                    <span>Sales Reports</span>
+                    <strong class="status">Ready</strong>
+                </div>
+
+                <div class="system-row">
+                    <span>Database Integration</span>
+                    <strong class="status">Connected</strong>
+                </div>
+
+                <div class="system-row">
+                    <span>User Authentication</span>
+                    <strong class="status">Active</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- CRITICAL ALERTS -->
+<section class="panel recent-panel">
+
+    <div class="panel-heading">
+        <h3>⚠️ Critical Alerts</h3>
+        <span>Medicines requiring attention</span>
+    </div>
+
+    <div id="criticalAlerts">
+        <div class="empty-state">
+            Checking medicine alerts...
+        </div>
+    </div>
+
+</section>
+
+
+
+        <!-- RECENT ACTIVITY -->
+        <section class="panel recent-panel">
+
+            <div class="panel-heading">
+                <h3>Recent Activity</h3>
+                <span>Latest pharmacy updates</span>
+            </div>
+
+            <div id="recentActivity" class="empty-state">
+                No recent activity yet.
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 MediNexus Pharmacy Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="js/script.js"></script>
+<script src="js/auth-guard.js"></script>
+
+</body>
+</html>

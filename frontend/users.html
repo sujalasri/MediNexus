@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediNexus | Staff Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .users-panel {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            margin-top: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .users-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .users-header h3 {
+            margin: 0;
+            color: #202b3c;
+        }
+
+        .users-count {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .users-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .users-table th,
+        .users-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 13px;
+        }
+
+        .users-table th {
+            background: #f7fafc;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .users-table td {
+            color: #344054;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .role-admin {
+            background: #e8eaff;
+            color: #5145cd;
+        }
+
+        .role-staff {
+            background: #e0f7ec;
+            color: #16845b;
+        }
+
+        .role-select {
+            padding: 8px 10px;
+            border: 1px solid #dce3e8;
+            border-radius: 7px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .users-message {
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .users-panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>MediNexus</h2>
+                <small>Pharmacy Management</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="index.html" class="nav-link">▦ Dashboard</a>
+            <a href="medicines.html" class="nav-link">💊 Medicine Catalog</a>
+            <a href="stock.html" class="nav-link">📦 Stock Management</a>
+            <a href="expiry.html" class="nav-link">◷ Expiry Management</a>
+            <a href="billing.html" class="nav-link">🧾 Billing & Sales</a>
+            <a href="reports.html" class="nav-link">📊 Reports</a>
+            <a href="users.html" class="nav-link active">👥 Staff Management</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-auth-links" id="sidebarAuthLinks">
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </div>
+
+            <button
+                class="logout-button"
+                id="logoutButton"
+                onclick="logoutUser()"
+                style="display: none;">
+                ↪ Logout
+            </button>
+
+            <p>MEDINEXUS SYSTEM</p>
+            <small>Version 1.0.0</small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h1>Staff Management</h1>
+                <p>Manage registered MediNexus users and their roles.</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon" id="profileInitial">U</div>
+
+                <div>
+                    <strong id="profileName">User</strong>
+                    <small id="profileRole">Admin</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <div>
+                <h2>User Management 👥</h2>
+                <p>View accounts and manage Admin and Staff roles.</p>
+            </div>
+        </section>
+
+
+        <!-- USERS TABLE -->
+        <section class="users-panel">
+
+            <div class="users-header">
+                <h3>Registered Users</h3>
+                <span class="users-count" id="userCount">
+                    Loading users...
+                </span>
+            </div>
+
+            <div class="users-table-wrapper">
+
+                <table class="users-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Current Role</th>
+                            <th>Change Role</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="5">Loading users...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="usersMessage" class="users-message"></p>
+
+        </section>
+
+
+        <footer>
+            © 2026 MediNexus Pharmacy Management System
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/auth-guard.js"></script>
+<script src="js/users.js"></script>
+
+</body>
+</html>
